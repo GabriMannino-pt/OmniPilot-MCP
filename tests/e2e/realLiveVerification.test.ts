@@ -20,7 +20,10 @@ describe("Real-World Live System Verification (Full Stack UI + MCP Stdio + Secur
       staticDir: path.resolve(process.cwd(), "web-dashboard", "dist"),
     });
     port = await dashboard.start();
-    uiBrowser = await chromium.launch({ headless: true });
+    uiBrowser = await chromium.launch({
+      headless: true,
+      args: ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"],
+    });
   }, 30000);
 
   afterAll(async () => {
