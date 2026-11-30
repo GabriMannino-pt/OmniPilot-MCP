@@ -48,6 +48,12 @@ describe("Real-World Live System Verification (Full Stack UI + MCP Stdio + Secur
     // Test Bilingual Toggle (IT -> EN -> IT)
     const langBtn = page.locator('button[title*="Switch Language"]');
     await langBtn.click();
+    await page.waitForFunction(
+      () =>
+        (document.querySelector('input[type="text"]') as HTMLInputElement | null)?.value ===
+        "Send a welcome email to mariorossi@gmail.com",
+      { timeout: 5000 }
+    );
     const bodyTextEn = await page.locator("body").textContent();
     expect(bodyTextEn).toContain("Executive Command Bar");
     const inputValEn = await page.locator('input[type="text"]').inputValue();
@@ -55,6 +61,12 @@ describe("Real-World Live System Verification (Full Stack UI + MCP Stdio + Secur
 
     // Toggle back to Italian
     await langBtn.click();
+    await page.waitForFunction(
+      () =>
+        (document.querySelector('input[type="text"]') as HTMLInputElement | null)?.value ===
+        "Invia un'email di benvenuto a mariorossi@gmail.com",
+      { timeout: 5000 }
+    );
     const bodyTextIt2 = await page.locator("body").textContent();
     expect(bodyTextIt2).toContain("Barra di Comando Esecutiva");
     const inputValIt = await page.locator('input[type="text"]').inputValue();
